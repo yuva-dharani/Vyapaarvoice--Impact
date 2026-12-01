@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VyapaarVoice Impact | Business Dashboard</title>
+
+    <meta name="description"
+        content="VyapaarVoice Impact - A smart voice-powered business management platform for small businesses.">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Main Layout -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>Vyapaar<span>Voice</span></h2>
+                <p>BUSINESS ASSISTANT</p>
+            </div>
+
+            <nav class="navigation">
+                <p class="menu-title">MAIN MENU</p>
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#sales-section" class="nav-link">
+                    <span>₹</span> Sales
+                </a>
+
+                <a href="#voice-section" class="nav-link">
+                    <span>🎤</span> Voice Assistant
+                </a>
+
+                <a href="#inventory" class="nav-link">
+                    <span>▤</span> Inventory
+                </a>
+
+                <a href="#reports" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Business Management</p>
+                <small>Powered by VyapaarVoice Impact</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Top Header -->
+            <header class="top-header">
+
+                <div>
+                    <p class="welcome-text">WELCOME BACK</p>
+                    <h1>Business Dashboard</h1>
+                    <p class="header-description">
+                        Manage your business smarter with your voice.
+                    </p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">V</div>
+                    <div>
+                        <h3>Business Owner</h3>
+                        <p>Small Business</p>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Overview -->
+            <section class="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Business Overview</h2>
+                        <p>Here's your business performance today.</p>
+                    </div>
+                </div>
+
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon sales-icon">₹</div>
+                        <p>Today's Sales</p>
+                        <h2 id="sales">₹0</h2>
+                        <small>Total recorded sales</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon expense-icon">↘</div>
+                        <p>Total Expenses</p>
+                        <h2 id="expenses">₹0</h2>
+                        <small>Recorded business expenses</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon product-icon">▣</div>
+                        <p>Products Sold</p>
+                        <h2 id="products">0</h2>
+                        <small>Total sales entries</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon profit-icon">↗</div>
+                        <p>Estimated Profit</p>
+                        <h2 id="profit">₹0</h2>
+                        <small>Sales minus expenses</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Voice Assistant -->
+            <section class="voice-section" id="voice-section">
+
+                <div class="voice-content">
+
+                    <div class="voice-label">
+                        <span class="status-dot"></span>
+                        SMART VOICE ASSISTANT
+                    </div>
+
+                    <h2>Run Your Business With Your Voice</h2>
+
+                    <p>
+                        Speak naturally to record business activities
+                        and manage your daily operations.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="voiceButton"
+                        onclick="startVoice()">
+
+                        🎤 Start Speaking
+
+                    </button>
+
+                    <p id="voiceResult" aria-live="polite">
+                        Your voice input will appear here.
+                    </p>
+
+                    <small>
+                        Voice input demonstration in English.
+                    </small>
+
+                </div>
+
+                <div class="voice-illustration">
+                    <div class="microphone-circle">
+                        🎙️
+                    </div>
+                    <p>Speak. Record. Grow.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Sales Management -->
+            <section class="sales-section" id="sales-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Record a New Sale</h2>
+                        <p>Add your daily business transactions.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+
+                    <form id="salesForm">
+
+                        <div class="form-group">
+
+                            <label for="productName">
+                                Product Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Example: Tea, Rice, Milk"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="saleAmount">
+                                Sale Amount (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="saleAmount"
+                                placeholder="Enter amount"
+                                min="1"
+                                step="0.01"
+                                required>
+
+                        </div>
+
+
+                        <button type="button"
+                            class="submit-button"
+                            onclick="addSale()">
+
+                            + Add Sale
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- Inventory Section -->
+            <section class="inventory-section" id="inventory">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Inventory Management</h2>
+                        <p>Keep track of your business products.</p>
+                    </div>
+                </div>
+
+                <div class="empty-card">
+                    <div class="empty-icon">📦</div>
+                    <h3>Inventory Management</h3>
+                    <p>
+                        Product stock tracking will be available
+                        in the next development stage.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Reports Section -->
+            <section class="reports-section" id="reports">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Business Reports</h2>
+                        <p>Understand your daily business performance.</p>
+                    </div>
+                </div>
+
+                <div class="empty-card">
+                    <div class="empty-icon">📊</div>
+                    <h3>Business Analytics</h3>
+                    <p>
+                        Detailed sales and expense reports
+                        will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>
+                    © 2026 VyapaarVoice Impact.
+                    Your Business, Just by Speaking.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
